@@ -3,536 +3,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEVIN · Підсумкова зустріч · Квітень 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>KEVIN · Адаптація · Head of Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:#020810;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Montserrat',sans-serif;overflow:hidden}
-.stage-wrapper{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
-.stage{width:1280px;height:720px;position:relative;overflow:hidden;transform-origin:center center}
-.bg{position:absolute;inset:0;background:#060d1a}
-.bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,0.055) 1px,transparent 1px);background-size:32px 32px}
-.glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
-.slide{position:absolute;inset:0;padding:48px 64px 76px;opacity:0;transform:translateX(70px);transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1);pointer-events:none}
-.slide.active{opacity:1;transform:translateX(0);pointer-events:all}
-.slide.out-left{opacity:0;transform:translateX(-70px);transition:opacity .35s ease,transform .35s ease}
-.section-badge{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#FFD300;margin-bottom:10px}
-.section-badge::before{content:'';display:block;width:20px;height:2px;background:#FFD300;border-radius:1px}
-.slide-title{font-size:34px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:22px}
-.slide-title span{color:#FFD300}
-.block-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#00d4b8;margin-bottom:10px}
-.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:18px 20px}
-.card-teal{background:rgba(0,212,184,.06);border-color:rgba(0,212,184,.25)}
-.card-yellow{background:rgba(255,211,0,.06);border-color:rgba(255,211,0,.25)}
-.card-red{background:rgba(255,80,80,.06);border-color:rgba(255,80,80,.2)}
-.card-green{background:rgba(80,200,120,.06);border-color:rgba(80,200,120,.25)}
-.task-list{list-style:none;display:flex;flex-direction:column;gap:9px}
-.task-list li{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;font-weight:400;color:rgba(255,255,255,.82);line-height:1.5}
-.task-list li .check{color:#00d4b8;font-weight:700;font-size:13px;flex-shrink:0;margin-top:1px}
-.task-list li a{color:#FFD300;text-decoration:none;display:inline-flex;align-items:baseline;gap:3px}
-.task-list li a::after{content:'↗';font-size:.8em}
-.task-list li a:hover{text-decoration:underline}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-.divider{height:1px;background:rgba(255,255,255,.07);margin:14px 0}
-.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.tag-yellow{background:rgba(255,211,0,.15);color:#FFD300}
-.tag-teal{background:rgba(0,212,184,.15);color:#00d4b8}
-.tag-gray{background:rgba(255,255,255,.08);color:rgba(255,255,255,.45)}
-.tag-red{background:rgba(255,100,100,.12);color:#ff8080}
-.tag-green{background:rgba(80,200,120,.15);color:#50c878}
-.stat-big{font-size:80px;font-weight:900;line-height:1;background:linear-gradient(135deg,#FFD300,#ffef85);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hire-table{width:100%;border-collapse:collapse}
-.hire-table thead th{text-align:left;padding:6px 10px;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.08)}
-.hire-table tbody tr.cat td{padding:12px 10px 4px;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#FFD300}
-.hire-table tbody tr.data td{padding:9px 10px;font-size:12px;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
-.badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600}
-.badge-fast{background:rgba(80,200,120,.15);color:#50c878}
-.badge-ok{background:rgba(0,212,184,.12);color:#00d4b8}
-.badge-slow{background:rgba(255,211,0,.12);color:#FFD300}
-.progress-bar{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,#FFD300,#00d4b8);transition:width .45s ease;border-radius:0 2px 2px 0;z-index:200}
-.dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:200}
-.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s ease}
-.dot.active{background:#FFD300;box-shadow:0 0 8px rgba(255,211,0,.7);transform:scale(1.3)}
-.dot:hover:not(.active){background:rgba(255,255,255,.45)}
-.nav-arrows{position:absolute;bottom:18px;left:64px;display:flex;gap:8px;z-index:200}
-.arrow-btn{width:40px;height:32px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.06);color:rgba(255,255,255,.55);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;user-select:none}
-.arrow-btn:hover{background:rgba(255,211,0,.12);border-color:rgba(255,211,0,.35);color:#FFD300}
-.arrow-btn.disabled{opacity:.2;cursor:default;pointer-events:none}
-.slide-counter{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:500;color:rgba(255,255,255,.25);z-index:200}
-.plan-col-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}
-.plan-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.plan-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:rgba(255,255,255,.82);line-height:1.4}
-.plan-list li .bullet{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
-.plan-list li .note{font-size:10px;color:rgba(255,255,255,.35);font-weight:400}
-.onb-link-list{list-style:none;display:flex;flex-direction:column;gap:6px}
-.onb-link-list li{font-size:12px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:7px}
-.onb-link-list li::before{content:'→';color:#00d4b8;font-size:11px;flex-shrink:0}
-.onb-link-list li a{color:#FFD300;text-decoration:none}
-.onb-link-list li a:hover{text-decoration:underline}
-.onb-link-list li a::after{content:'↗';font-size:.8em;margin-left:2px}
+/* ============================================================= */
+/* KEVIN · ВСТУПНИЙ ЕКРАН (Iframe-версія для Kwiga через Netlify) */
+/* Роль: Head of Marketing                                        */
+/* ============================================================= */
+/* ЯК КЛОНУВАТИ ПІД ІНШУ РОЛЬ:                                    */
+/*   1. Знайди "HEAD OF" + "MARKETING" — заміни на нове           */
+/*   2. Знайди "Керівник маркетингу" — заміни                     */
+/*   3. Залий новий index.html на Netlify (поверх старого або     */
+/*      створи новий сайт через Drop)                             */
+/* ============================================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%; overflow: hidden;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0D0F11;
+}
+
+.kevin-root { position: relative; width: 100vw; height: 100vh; background: #0D0F11; overflow: hidden; }
+
+/* ІНТРО */
+.kevin-intro { position: absolute; inset: 0; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+.kevin-glow-yellow { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(255,211,0,0.1) 0%, transparent 60%); }
+
+/* Тонкі горизонтальні лінії */
+.kevin-lines { position: absolute; inset: 0; pointer-events: none; }
+.kevin-lines span { position: absolute; left: 0; right: 0; height: 1px; background: rgba(255,255,255,0.08); }
+.kevin-lines span:nth-child(1) { top: 16%; }
+.kevin-lines span:nth-child(2) { top: 33%; opacity: 0.6; }
+.kevin-lines span:nth-child(3) { top: 66%; opacity: 0.6; }
+.kevin-lines span:nth-child(4) { top: 83%; }
+
+/* Частки */
+.kevin-stars { position: absolute; inset: 0; pointer-events: none; }
+.kevin-stars span { position: absolute; width: 3px; height: 3px; border-radius: 50%; opacity: 0.5; animation: kevinStar 8s ease-in-out infinite; }
+.kevin-stars .s1 { top: 18%; left: 10%; background: #FFD300; animation-duration: 7s; }
+.kevin-stars .s2 { top: 14%; left: 25%; background: #FFFFFF; animation-duration: 9s; }
+.kevin-stars .s3 { top: 32%; left: 35%; background: #FFD300; width: 4px; height: 4px; animation-duration: 8s; }
+.kevin-stars .s4 { top: 21%; left: 48%; background: #FFFFFF; animation-duration: 6s; }
+.kevin-stars .s5 { top: 48%; left: 60%; background: #3DB4BF; animation-duration: 10s; }
+.kevin-stars .s6 { top: 26%; left: 72%; background: #FFFFFF; animation-duration: 7.5s; }
+.kevin-stars .s7 { top: 38%; left: 85%; background: #FFD300; animation-duration: 9s; }
+.kevin-stars .s8 { top: 62%; left: 17%; background: #FFFFFF; animation-duration: 8s; }
+.kevin-stars .s9 { top: 75%; left: 30%; background: #3DB4BF; animation-duration: 7s; }
+.kevin-stars .s10 { top: 80%; left: 55%; background: #FFD300; animation-duration: 9s; }
+.kevin-stars .s11 { top: 68%; left: 74%; background: #FFFFFF; animation-duration: 8s; }
+.kevin-stars .s12 { top: 78%; left: 88%; background: #FFD300; animation-duration: 7.5s; }
+@keyframes kevinStar {
+  0%, 100% { transform: translateY(0); opacity: 0.3; }
+  50% { transform: translateY(-8px); opacity: 0.7; }
+}
+
+/* Логотип */
+.kevin-logo { position: absolute; top: 6%; right: 5%; width: 100px; opacity: 0; animation: kevinFadeIn 1.5s ease-out 2.8s forwards; }
+.kevin-logo svg { width: 100%; height: auto; display: block; }
+
+/* Контент */
+.kevin-content { position: absolute; left: 7%; top: 50%; transform: translateY(-50%); max-width: 80%; }
+.kevin-badge { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; opacity: 0; animation: kevinFadeIn 1s ease-out 0.3s forwards; }
+.kevin-badge-line { width: 40px; height: 1px; background: #FFD300; }
+.kevin-badge-text { font-size: 11px; font-weight: 600; color: #FFD300; letter-spacing: 4px; }
+.kevin-reveal-wrap { overflow: hidden; }
+.kevin-pretitle { font-size: clamp(16px, 1.8vw, 26px); font-weight: 500; color: rgba(255,255,255,0.6); margin-bottom: 10px; letter-spacing: 2px; transform: translateY(100%); animation: kevinLineReveal 1s ease-out 0.8s forwards; }
+.kevin-title { font-size: clamp(32px, 6.5vw, 90px); font-weight: 800; color: #FFFFFF; line-height: 0.95; letter-spacing: -2px; margin: 0 0 28px 0; transform: translateY(100%); animation: kevinLineReveal 1.2s ease-out 1.4s forwards; }
+.kevin-accent { color: #FFD300; }
+.kevin-meta { display: flex; gap: 40px; flex-wrap: wrap; transform: translateY(100%); animation: kevinLineReveal 1s ease-out 2.4s forwards; }
+.kevin-meta-label { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 2px; margin-bottom: 6px; font-weight: 600; }
+.kevin-meta-value { font-size: 15px; color: #FFFFFF; font-weight: 600; }
+
+/* Кнопка АКТИВУВАТИ */
+.kevin-btn {
+  background: #FFD300; color: #0D0F11; border: none; padding: 16px 36px; border-radius: 50px;
+  font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 2px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  opacity: 0; user-select: none;
+  animation: kevinFadeIn 1s ease-out 3s forwards, kevinPulseBtn 2.5s ease-in-out 4s infinite;
+}
+.kevin-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,211,0,0.35); }
+.kevin-btn:active { transform: translateY(0); }
+.kevin-btn-dot { width: 8px; height: 8px; background: #0D0F11; border-radius: 50%; }
+.kevin-btn-arrow { font-size: 20px; font-weight: 700; line-height: 1; margin-left: 2px; }
+
+/* Футер */
+.kevin-footer { position: absolute; bottom: 5%; left: 7%; right: 7%; display: flex; justify-content: space-between; align-items: center; opacity: 0; animation: kevinFadeIn 1s ease-out 3.4s forwards; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 2px; font-weight: 600; }
+.kevin-rec { font-family: monospace; }
+
+/* ПРИВІТАЛЬНИЙ ОВЕРЛЕЙ */
+.kevin-welcome { position: absolute; inset: 0; background: #0D0F11; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s linear 0.7s; padding: 6vh 7vw; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+.kevin-glow-teal { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(61,180,191,0.1) 0%, transparent 60%); pointer-events: none; }
+.kevin-back { position: absolute; top: 4%; right: 3%; background: transparent; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.7); padding: 10px 18px; border-radius: 50px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; cursor: pointer; transition: all 0.2s ease; z-index: 2; user-select: none; }
+.kevin-back:hover { border-color: rgba(255,255,255,0.5); color: #FFFFFF; }
+.kevin-welcome-inner { max-width: 820px; position: relative; z-index: 1; }
+.kevin-welcome-title { font-size: clamp(24px, 4vw, 44px); font-weight: 800; color: #FFFFFF; line-height: 1.1; letter-spacing: -1px; margin: 0 0 20px 0; }
+.kevin-welcome-divider { width: 48px; height: 3px; background: #FFD300; margin-bottom: 28px; }
+.kevin-welcome-text { font-size: clamp(14px, 1.5vw, 18px); color: rgba(255,255,255,0.85); line-height: 1.65; margin: 0 0 16px 0; font-weight: 500; }
+.kevin-highlight { color: #FFD300; font-weight: 700; }
+.kevin-tip { border-left: 2px solid #3DB4BF; padding: 4px 0 4px 20px; }
+.kevin-tip-label { font-size: 10px; color: #3DB4BF; letter-spacing: 2px; margin-bottom: 6px; font-weight: 700; }
+.kevin-tip-text { font-size: clamp(13px, 1.4vw, 16px); color: rgba(255,255,255,0.75); line-height: 1.55; margin: 0; font-weight: 500; }
+
+/* CSS-TOGGLE БЕЗ JS */
+.kevin-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.kevin-toggle:checked ~ .kevin-root .kevin-intro { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
+.kevin-toggle:checked ~ .kevin-root .kevin-welcome { opacity: 1; visibility: visible; transition: opacity 0.7s ease 0.3s, visibility 0s linear; }
+
+@keyframes kevinLineReveal { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes kevinFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kevinPulseBtn { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,211,0,0.5); } 50% { box-shadow: 0 0 0 12px rgba(255,211,0,0); } }
+
+/* АДАПТИВ ДЛЯ МАЛИХ ВІКОН */
+@media (max-width: 768px) {
+  .kevin-logo { width: 60px; top: 4%; right: 5%; }
+  .kevin-content { left: 6%; max-width: 88%; }
+  .kevin-footer { font-size: 9px; }
+  .kevin-meta { gap: 24px; }
+}
 </style>
 </head>
 <body>
 
-<!-- PASSWORD SCREEN -->
-<div id="lockScreen" style="position:fixed;inset:0;z-index:9999;background:#060d1a;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;">
-  <div style="width:360px;text-align:center;">
-    <div style="width:48px;height:48px;background:#FFD300;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#060d1a;margin:0 auto 24px;">K</div>
-    <div style="font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px;">KEVIN School</div>
-    <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:28px;">Введіть пароль</div>
-    <div style="position:relative;">
-      <input id="passInput" type="password" placeholder="••••••••••••" style="width:100%;padding:14px 48px 14px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font-size:15px;font-family:'Montserrat',sans-serif;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='rgba(255,211,0,.5)'" onblur="this.style.borderColor='rgba(255,255,255,.12)'" onkeydown="if(event.key==='Enter')checkPassword()">
-      <span onclick="togglePass()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:16px;color:rgba(255,255,255,.3);user-select:none;">👁</span>
-    </div>
-    <div id="passError" style="height:20px;margin-top:8px;font-size:12px;color:#ff7070;font-weight:500;"></div>
-    <button onclick="checkPassword()" style="margin-top:12px;width:100%;padding:14px;background:#FFD300;border:none;border-radius:10px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:#060d1a;cursor:pointer;transition:opacity .2s;" onmouseenter="this.style.opacity='.88'" onmouseleave="this.style.opacity='1'">Увійти →</button>
-  </div>
+<input type="checkbox" id="kevin-toggle" class="kevin-toggle">
+
+<div class="kevin-root">
+
+<!-- ========== ШАР 1: ІНТРО ========== -->
+<div class="kevin-intro">
+
+<div class="kevin-glow-yellow"></div>
+
+<div class="kevin-stars">
+<span class="s1"></span><span class="s2"></span><span class="s3"></span>
+<span class="s4"></span><span class="s5"></span><span class="s6"></span>
+<span class="s7"></span><span class="s8"></span><span class="s9"></span>
+<span class="s10"></span><span class="s11"></span><span class="s12"></span>
 </div>
 
-<div class="stage-wrapper" id="mainApp" style="display:none;">
-<div class="stage" id="stage">
-<div class="bg"></div>
-<div class="glow" style="width:700px;height:700px;background:rgba(255,211,0,.03);top:-280px;right:-280px;"></div>
-<div class="glow" style="width:500px;height:500px;background:rgba(0,212,184,.035);bottom:-200px;left:-150px;"></div>
-<div class="glow" style="width:350px;height:350px;background:rgba(80,200,120,.025);top:200px;right:100px;"></div>
-
-<!-- SLIDE 1: TITLE -->
-<div class="slide active" data-index="0">
-  <div style="height:100%;display:flex;flex-direction:column;justify-content:center;">
-    <div style="max-width:700px;">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;">
-        <div style="width:40px;height:40px;background:#FFD300;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#060d1a;">K</div>
-        <span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);">KEVIN School · HR Department</span>
-      </div>
-      <div style="font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:#FFD300;margin-bottom:14px;">Підсумкова зустріч</div>
-      <div style="font-size:68px;font-weight:900;line-height:1.05;color:#fff;margin-bottom:20px;">Квітень <span style="color:#FFD300;">2026</span></div>
-      <div style="width:60px;height:3px;background:linear-gradient(90deg,#FFD300,#00d4b8);border-radius:2px;margin-bottom:24px;"></div>
-      <div style="font-size:15px;font-weight:500;color:rgba(255,255,255,.5);line-height:1.6;">Задачі квітня · Рекрутинг · Ключові показники</div>
-    </div>
-    <div style="position:absolute;right:80px;top:50%;transform:translateY(-50%);text-align:right;">
-      <div style="font-size:120px;font-weight:900;line-height:1;background:linear-gradient(180deg,rgba(255,211,0,.12),rgba(255,211,0,0));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;user-select:none;">04</div>
-      <div style="font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.2);">2026</div>
-    </div>
-  </div>
+<div class="kevin-lines">
+<span></span><span></span><span></span><span></span>
 </div>
 
-<!-- SLIDE 2: ОНБОРДИНГ ТА L&D -->
-<div class="slide" data-index="1">
-  <div class="section-badge">Задачі квітня</div>
-  <div class="slide-title">Онбординг та <span>L&amp;D</span></div>
-  <div class="two-col" style="height:calc(100% - 130px);">
-    <div class="card" style="height:100%;overflow:hidden;">
-      <ul class="task-list">
-        <li><span class="check">✓</span><span><strong style="color:#00d4b8;">1.1.</strong> Аудит адаптації відділу продукту — розроблено та інтегровано блок додаткових матеріалів до всіх навчальних курсів (Google-таблиці та LMS «Квіга»)</span></li>
-        <li><span class="check">✓</span><span><strong style="color:#00d4b8;">1.2.</strong> Фіналізація оцінки 360° по ВП — внесено коригування, автоматизований сценарій у «Хурмі», описано БП → <a href="https://docs.google.com/document/d/1HGNVeOWT-rEom53-bPbEhCqOrEj1Ho794RqF6yu3GZU/edit?tab=t.0" target="_blank" onclick="event.stopPropagation()">БП</a>. Проведено 3 оцінки: РМ Діана Тивонюк <strong style="color:#FFD300;">97%</strong>, РМ Юлія Каптановська <strong style="color:#FFD300;">97%</strong>, ПМ Ірина Сачовська <strong style="color:#FFD300;">94%</strong></span></li>
-        <li><span class="check">✓</span><span><strong style="color:#00d4b8;">1.3.</strong> Розробка навчальних курсів адаптації з нуля: <strong style="color:#fff;">Team Lead продукту, Service Manager</strong>. Актуалізовано адаптацію Head of Marketing</span></li>
-        <li><span class="check">✓</span><span><strong style="color:#00d4b8;">1.4.</strong> Бібліотека співробітника — сформовано книгу співробітника (презентація відкладена до оновлення регламентів) → <a href="https://docs.google.com/document/d/1gI_Wv3COvCVIogOISqFFiPRKxkTkLbDZ3MKAGgXD-qo/edit?tab=t.0" target="_blank" onclick="event.stopPropagation()">документ</a></span></li>
-      </ul>
-    </div>
-    <div class="card" style="height:100%;overflow:hidden;">
-      <ul class="task-list">
-        <li><span class="check">✓</span><span><strong style="color:#00d4b8;">1.5.</strong> Структура навчального курсу для тімлідів → <a href="https://kev3109.worksection.com/project/324339/16893390/17240996/" target="_blank" onclick="event.stopPropagation()">курс</a></span></li>
-        <li><span class="check">✓</span><span><strong style="color:#00d4b8;">1.6.</strong> Інтерактивні та гейміфіковані презентації по продуктах KEVIN → <a href="https://product-total.vercel.app/" target="_blank" onclick="event.stopPropagation()">Основа</a> · <a href="https://product-main-nu.vercel.app/" target="_blank" onclick="event.stopPropagation()">Основний</a> · <a href="https://product-prestart.vercel.app/" target="_blank" onclick="event.stopPropagation()">Pre-start</a> · <a href="https://product-kevin.vercel.app/" target="_blank" onclick="event.stopPropagation()">Групи</a> · <a href="https://product-indiv.vercel.app/" target="_blank" onclick="event.stopPropagation()">Індиви</a></span></li>
-        <li><span class="check">✓</span><span><strong style="color:#00d4b8;">1.7.</strong> Розроблено новий план-стажування в інтерактивному форматі</span></li>
-      </ul>
-    </div>
-  </div>
+<!-- Логотип KEVIN -->
+<div class="kevin-logo">
+<svg viewBox="0 0 561 350" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M286.123 54.5387C281.131 50.4673 267.982 49.1438 259.781 54.5387L287.116 20.5001H296.798L286.066 54.5387H286.123Z" fill="#E4B472"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M287.168 20.5008L303.425 0L296.85 20.5008H287.168Z" fill="#FFFFFF"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M319.611 20.5008L303.354 0L309.914 20.5008H319.611Z" fill="#9B827C"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M309.915 20.5008L303.354 0L296.852 20.5008H309.915Z" fill="#CCCCCC"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M320.702 54.5819L309.913 20.5001H296.85L286.103 54.6682C297.54 48.3957 309.208 48.5683 320.702 54.6682V54.5819Z" fill="#F4D592"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M320.66 54.5387C326.544 49.6185 339.363 48.7841 346.887 54.5387L319.552 20.5001H309.856L320.603 54.5387H320.66Z" fill="#FDFAD7"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M286.134 191.748H259.519L259.778 54.5431C268.573 48.3185 277.349 48.3185 286.106 54.5431V191.748H286.134Z" fill="#DE8E2B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M320.564 192.107L286.122 191.748V54.5431C297.574 48.3185 309.054 48.3185 320.564 54.5431V192.107Z" fill="#F0BD40"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M346.915 191.748H320.3L320.559 54.5431C329.354 48.3185 338.13 48.3185 346.886 54.5431V191.748H346.915Z" fill="#F2D065"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M259.543 180.021L238.467 203.24C235.906 203.298 234.741 201.859 234.971 198.924C234.971 160.685 231.935 147.406 259.788 116.202L259.543 180.064V180.021Z" fill="#888888"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M259.798 116.159L253.094 124.071L252.849 187.401L259.553 179.762L259.798 116.159Z" fill="#666666"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M303.008 82.5349C305.529 82.5349 307.993 83.2824 310.089 84.683C312.186 86.0836 313.819 88.0744 314.784 90.4035C315.749 92.7326 316.001 95.2955 315.509 97.7681C315.018 100.241 313.804 102.512 312.021 104.294C310.238 106.077 307.967 107.291 305.495 107.783C303.022 108.275 300.459 108.022 298.13 107.058C295.801 106.093 293.81 104.459 292.409 102.363C291.009 100.267 290.261 97.8024 290.261 95.2813C290.261 91.9008 291.604 88.6586 293.995 86.2682C296.385 83.8778 299.627 82.5349 303.008 82.5349V82.5349ZM303.008 70.1912C307.97 70.1912 312.821 71.6627 316.947 74.4196C321.073 77.1766 324.289 81.0951 326.188 85.6798C328.087 90.2644 328.584 95.3092 327.616 100.176C326.648 105.043 324.258 109.514 320.749 113.023C317.24 116.532 312.77 118.921 307.903 119.889C303.036 120.858 297.991 120.361 293.406 118.462C288.822 116.563 284.903 113.347 282.146 109.221C279.389 105.095 277.918 100.244 277.918 95.2813C277.916 91.9859 278.563 88.7225 279.824 85.6775C281.084 82.6326 282.932 79.8659 285.262 77.5357C287.592 75.2055 290.359 73.3574 293.404 72.0972C296.449 70.837 299.712 70.1893 303.008 70.1912V70.1912Z" fill="#FFFFFF"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M259.689 191.928H346.973V201.02C346.961 204.262 345.667 207.368 343.373 209.659C341.079 211.951 337.972 213.241 334.73 213.248H271.903C268.661 213.241 265.554 211.951 263.26 209.659C260.966 207.368 259.672 204.262 259.661 201.02V191.928H259.689Z" fill="#3DB4BF"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M303.008 83.5434C305.333 83.5434 307.606 84.2331 309.54 85.5253C311.473 86.8174 312.979 88.654 313.869 90.8025C314.758 92.9511 314.99 95.3152 314.535 97.5956C314.08 99.876 312.959 101.97 311.314 103.614C309.669 105.257 307.573 106.375 305.292 106.827C303.011 107.279 300.648 107.044 298.5 106.152C296.353 105.26 294.518 103.752 293.228 101.817C291.938 99.882 291.251 97.6081 291.254 95.2828C291.254 93.74 291.558 92.2123 292.149 90.787C292.74 89.3618 293.606 88.067 294.698 86.9767C295.789 85.8864 297.085 85.022 298.511 84.4329C299.937 83.8437 301.465 83.5415 303.008 83.5434Z" fill="#76CFE5"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M301.131 88.6394C308.396 84.8557 315.747 95.286 308.511 101.415C309.691 95.238 307.231 90.9796 301.131 88.6394Z" fill="#FFFFFF"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M346.948 180.367L368.038 203.587C370.58 203.587 371.745 202.148 371.534 199.271C371.534 161.046 374.57 147.752 346.703 116.562L346.948 180.424V180.367Z" fill="#888888"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M346.789 116.82L353.493 124.733L353.738 188.063L347.034 180.423L346.789 116.82Z" fill="#666666"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M309.053 136.47L307.024 199.454C306.449 217.438 299.831 218.272 299.256 199.454L297.241 136.671C296.752 121.22 309.513 122.285 309.053 136.413V136.47Z" fill="#888888"/>
+<path d="M0 237.708H30.7009V282.651L68.8397 237.708H105.238L63.3009 285.342L106.662 348.484H69.7892L41.9368 307.339L30.7009 319.841V348.644H0V237.708Z" fill="#FFFFFF"/>
+<path d="M131.351 237.708H220.447V263.819H161.735V280.594H214.908V304.807H161.735V322.387H221.238V348.484H131.351V237.708Z" fill="#FFFFFF"/>
+<path d="M243.869 237.708H278.21L303.372 307.828L328.534 237.708H362.242L317.298 349.275H288.813L243.869 237.708Z" fill="#FFFFFF"/>
+<path d="M389.457 348.484H420.316V237.708H389.457V348.484Z" fill="#FFFFFF"/>
+<path d="M456.395 237.708H485.039L530.616 296.261V237.708H561V348.484H534.097L486.78 287.715V348.484H456.395V237.708Z" fill="#FFFFFF"/>
+<path d="M284.999 237.968L304.334 282.149L322.317 237.853L284.999 237.968Z" fill="#EFBC3F"/>
+<path d="M295.771 237.91L304.533 257.922L312.676 237.853L295.771 237.91Z" fill="#FFFFFF"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M328.535 237.895L303.373 307.829L278.211 237.895" fill="#EB7C22"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M319.988 237.895L303.055 284.954L286.122 237.895" fill="#F0BD40"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M311.238 237.895L303.052 260.669L294.852 237.895" fill="#FFFFFF"/>
+</svg>
 </div>
 
-<!-- SLIDE 3: PERFORMANCE + РОБОЧІ ІНСТРУКЦІЇ -->
-<div class="slide" data-index="2">
-  <div class="section-badge">Задачі квітня</div>
-  <div class="slide-title">Робочі інструкції <span>&amp;</span> Performance</div>
-  <div class="two-col" style="height:calc(100% - 130px);">
-    <div class="card" style="height:100%;overflow:hidden;">
-      <div class="block-title">Performance Review</div>
-      <ul class="task-list" style="margin-bottom:14px;">
-        <li><span class="check">✓</span><span>Бізнес-процес відбору ТМ у відділі продукту за напрямком кураторів — проведено. Результат: <strong style="color:#FFD300;">найм співробітника з ринку</strong></span></li>
-      </ul>
-      <div class="divider"></div>
-      <div class="block-title" style="margin-top:12px;">Робочі інструкції — Ціль</div>
-      <ul class="task-list">
-        <li><span class="check">✓</span><span>Створено еталонну інструкцію для тренера відділу продажів (матеріали КВП + співробітник-тренер, фідбек отримано)</span></li>
-      </ul>
-    </div>
-    <div class="card" style="height:100%;overflow:hidden;">
-      <div class="block-title">Розроблено з HR-валідацією</div>
-      <ul class="onb-link-list">
-        <li><a href="https://docs.google.com/document/d/1hgCDTQyDi7shw66xOiEi9GEK8a2ineAzaWoquNf3Elc/edit?tab=t.0" target="_blank" onclick="event.stopPropagation()">Team Lead pre-sale</a></li>
-        <li><a href="https://docs.google.com/document/d/1AmLIsGEpw59KSEzq0TN9lk8ZKEaGhoVwe7w7tNPvP24/edit?usp=sharing" target="_blank" onclick="event.stopPropagation()">Тренер відділу продажів</a></li>
-        <li><a href="https://docs.google.com/document/d/1k_yzRguojy-yUEMluweriXUt2dBl7lARswb-1Cz0aYw/edit?tab=t.0" target="_blank" onclick="event.stopPropagation()">Сервіс-менеджер</a></li>
-        <li><a href="https://docs.google.com/document/d/12FLHSKe-_W_ZQRTor45oznJoogHtM5oD1qMAR-bBNbI/edit?tab=t.r0u9ogbdwc8d" target="_blank" onclick="event.stopPropagation()">Діагности</a></li>
-        <li><a href="https://docs.google.com/document/d/12FLHSKe-_W_ZQRTor45oznJoogHtM5oD1qMAR-bBNbI/edit?tab=t.4vebqawmhx68" target="_blank" onclick="event.stopPropagation()">Pre-sale менеджери</a></li>
-        <li><a href="https://docs.google.com/document/d/12FLHSKe-_W_ZQRTor45oznJoogHtM5oD1qMAR-bBNbI/edit?tab=t.5f248kse0zrp" target="_blank" onclick="event.stopPropagation()">Директ-менеджер</a></li>
-        <li><a href="https://docs.google.com/document/d/12FLHSKe-_W_ZQRTor45oznJoogHtM5oD1qMAR-bBNbI/edit?tab=t.ur15n1tqbv3w" target="_blank" onclick="event.stopPropagation()">Менеджер з продажу на дзвінках</a></li>
-      </ul>
-      <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">
-        <span style="color:rgba(255,211,0,.6);font-size:12px;">⏳</span>
-        <span style="color:rgba(255,255,255,.5);font-size:13px;"> У роботі: Регіональні менеджери, Team Leader РМ</span>
-      </div>
-    </div>
-  </div>
+<!-- ОСНОВНИЙ КОНТЕНТ -->
+<div class="kevin-content">
+
+<div class="kevin-badge">
+<div class="kevin-badge-line"></div>
+<span class="kevin-badge-text">KEVIN · PROGRAM 01</span>
 </div>
 
-<!-- SLIDE 4: МОТИВАЦІЯ + HR-ДОКУМЕНТАЦІЯ -->
-<div class="slide" data-index="3">
-  <div class="section-badge">Задачі квітня</div>
-  <div class="slide-title">Мотивація <span>&amp;</span> HR-документація</div>
-  <div class="two-col" style="height:calc(100% - 130px);">
-    <div class="card" style="height:100%;overflow:hidden;">
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-        <div class="block-title" style="margin-bottom:0;">Системи мотивації та компенсації</div>
-        <a href="https://docs.google.com/spreadsheets/d/1vaEqUSmG7Rszlo7ESa6EPJNc7TYb1mFd72wlBFm75tA/edit?gid=455631977" target="_blank" onclick="event.stopPropagation()" style="font-size:10px;color:rgba(0,212,184,.5);text-decoration:none;" onmouseenter="this.style.color='#00d4b8'" onmouseleave="this.style.color='rgba(0,212,184,.5)'">всі посилання ↗</a>
-      </div>
-      <ul class="task-list">
-        <li><span class="check">✓</span><span>Презентовано команді систем з березня: Pre-sale Manager (спільно з КВП), Викладачі вебінарів (HR-команда), Performance-маркетолог (HR-команда)</span></li>
-        <li><span class="check">✓</span><span>Створено нові системи: <strong style="color:#FFD300;">Team Lead продукту</strong> (гібрид), <strong style="color:#FFD300;">Сервіс-менеджер</strong> (парт-тайм), <strong style="color:#FFD300;">Team Leader pre-sale</strong>, <strong style="color:#FFD300;">Head of Marketing</strong></span></li>
-        <li><span class="check">✓</span><span>Калькулятор відпустки для pre-sale → <a href="https://docs.google.com/spreadsheets/d/13nalJ-rG7m2aAtAkaraxPAzKanAUr6VCVwRuQT5iVJQ/edit?gid=1628514913" target="_blank" onclick="event.stopPropagation()">калькулятор</a></span></li>
-        <li><span class="check">✓</span><span>Калькулятор прорахунку ЗП для РМ → <a href="https://docs.google.com/spreadsheets/d/1bDcfWP8Omk1lNdfa3c80sMf_y70uUrM3Ommot--c39A/edit?gid=650896270" target="_blank" onclick="event.stopPropagation()">калькулятор</a></span></li>
-      </ul>
-    </div>
-    <div class="card" style="height:100%;overflow:hidden;">
-      <div class="block-title">HR-документація та регламентація</div>
-      <ul class="task-list">
-        <li><span class="check">✓</span><span>Додаток до job offer для РМ — регламентація спеціальних умов (у рамках задачі eNPS) → <a href="https://docs.google.com/document/d/145m_t9T_A69-PcmcnMlV1Jwv1lhFiT2oExv3AFdTNeQ/edit?usp=sharing" target="_blank" onclick="event.stopPropagation()">документ</a></span></li>
-        <li><span class="check">✓</span><span>Доопрацьовано штатний розпис на основі зворотного зв'язку співробітників → <a href="https://kevin-staff-dashboard.vercel.app/" target="_blank" onclick="event.stopPropagation()">дашборд</a></span></li>
-      </ul>
-    </div>
-  </div>
+<div class="kevin-reveal-wrap">
+<div class="kevin-pretitle">ТИ — НОВИЙ</div>
 </div>
 
-<!-- SLIDE 5: РЕКРУТИНГ — ЗАДАЧІ -->
-<div class="slide" data-index="4">
-  <div class="section-badge">Задачі квітня</div>
-  <div class="slide-title">Рекрутинг — <span>задачі</span></div>
-  <div class="two-col" style="height:calc(100% - 130px);">
-    <div class="card" style="height:100%;overflow:hidden;">
-      <div class="block-title">Робочі матеріали команди</div>
-      <ul class="task-list">
-        <li><span class="check">✓</span><span>Розроблено основну презентацію компанії для роботи з кандидатами → <a href="https://kevin-xi-nine.vercel.app/" target="_blank" onclick="event.stopPropagation()">презентація</a></span></li>
-        <li><span class="check">✓</span><span>Передано промт рекрутерам для самостійної генерації додаткових слайдів по позиціях → <a href="https://docs.google.com/document/d/1_fXiYDPwmfNZATiR_9xszjAigRRwdM3cFSbsRJYpJDk/edit?tab=t.jjuu878xqn8r" target="_blank" onclick="event.stopPropagation()">промт</a></span></li>
-        <li><span class="check">✓</span><span>Доопрацьовано скрипти по позиції Регіонального менеджера → <a href="https://docs.google.com/document/d/1z3Ly2tEkcoAK_N9xvbXN5Xhgu8ZtcN0AMioX1uwDg90/edit?tab=t.0" target="_blank" onclick="event.stopPropagation()">скрипти</a></span></li>
-        <li><span class="check">✓</span><span>Проведено аналіз ринку по позиції Data-аналітика → <a href="https://claude.ai/public/artifacts/47b83fdb-d52b-4e0e-a755-1486ae75cf48" target="_blank" onclick="event.stopPropagation()">аналіз</a></span></li>
-      </ul>
-    </div>
-    <div class="card" style="height:100%;overflow:hidden;">
-      <div class="block-title">AI-агент-рекрутер</div>
-      <ul class="task-list">
-        <li><span class="check">✓</span><span>Підібрано необхідну базу кандидатів</span></li>
-        <li><span class="check">✓</span><span>Сформовано рекламну кампанію та відповідні ланцюги</span></li>
-        <li><span class="check">✓</span><span>Розроблено скрипти для агента</span></li>
-      </ul>
-    </div>
-  </div>
+<div class="kevin-reveal-wrap">
+<h1 class="kevin-title">HEAD OF <span class="kevin-accent">MARKETING</span></h1>
 </div>
 
-<!-- SLIDE 6: РЕКРУТИНГ ПІДСУМОК -->
-<div class="slide" data-index="5">
-  <div class="section-badge">Рекрутинг</div>
-  <div class="slide-title">Підсумок <span>квітня</span></div>
-  <div class="three-col" style="height:calc(100% - 130px);">
-    <div class="card card-yellow" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;">
-      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);">Виконання плану</div>
-      <div class="stat-big" style="font-size:90px;">75%</div>
-      <div style="display:flex;gap:16px;margin-top:6px;">
-        <div>
-          <div style="font-size:28px;font-weight:800;color:rgba(255,255,255,.4);">4</div>
-          <div style="font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);">план</div>
-        </div>
-        <div style="width:1px;background:rgba(255,255,255,.1);"></div>
-        <div>
-          <div style="font-size:28px;font-weight:800;color:#FFD300;">3</div>
-          <div style="font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);">факт</div>
-        </div>
-      </div>
-    </div>
-    <div class="card" style="height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;">
-      <div class="block-title">3 найми за квітень</div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:13px;color:rgba(255,255,255,.7);">Репетитор математики</span>
-          <span style="font-size:22px;font-weight:800;color:#FFD300;">1</span>
-        </div>
-        <div style="height:2px;background:rgba(255,255,255,.06);border-radius:1px;"><div style="height:100%;width:33%;background:#FFD300;border-radius:1px;"></div></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:13px;color:rgba(255,255,255,.7);">Тім лідер відділу продукту</span>
-          <span style="font-size:22px;font-weight:800;color:#00d4b8;">1</span>
-        </div>
-        <div style="height:2px;background:rgba(255,255,255,.06);border-radius:1px;"><div style="height:100%;width:33%;background:#00d4b8;border-radius:1px;"></div></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:13px;color:rgba(255,255,255,.7);">Сервіс менеджер</span>
-          <span style="font-size:22px;font-weight:800;color:rgba(255,255,255,.6);">1</span>
-        </div>
-        <div style="height:2px;background:rgba(255,255,255,.06);border-radius:1px;"><div style="height:100%;width:33%;background:rgba(255,255,255,.4);border-radius:1px;"></div></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;opacity:0.5;">
-          <span style="font-size:13px;color:rgba(255,255,255,.7);">Регіональний менеджер (Рівне)</span>
-          <span style="font-size:22px;font-weight:800;color:rgba(255,255,255,0.4);">0</span>
-        </div>
-        <div style="height:2px;background:rgba(255,255,255,.06);border-radius:1px;"></div>
-      </div>
-    </div>
-    <div class="card card-teal" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;">
-      <div>
-        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,212,184,.6);margin-bottom:6px;">Дедлайн</div>
-        <div style="font-size:72px;font-weight:900;line-height:1;background:linear-gradient(135deg,#00d4b8,#7ffff4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">75%</div>
-        <div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6);margin-top:4px;">позицій закриті у дедлайн</div>
-      </div>
-      <div style="width:48px;height:1px;background:rgba(0,212,184,.25);"></div>
-      <div>
-        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(0,212,184,.6);margin-bottom:6px;">Середній час найму</div>
-        <div style="font-size:52px;font-weight:900;line-height:1;color:#fff;">16 <span style="font-size:22px;font-weight:600;color:rgba(255,255,255,.5);">днів</span></div>
-        <a href="https://docs.google.com/spreadsheets/d/1_5F-a-QahdQs5_-NYIJbkqJNVAxNR2bhXhDZ167z04k/edit?gid=1255221098#gid=1255221098&range=K2" target="_blank" onclick="event.stopPropagation()" style="display:inline-flex;align-items:center;gap:3px;margin-top:8px;font-size:10px;color:rgba(0,212,184,.5);text-decoration:none;transition:color .2s;" onmouseenter="this.style.color='#00d4b8'" onmouseleave="this.style.color='rgba(0,212,184,.5)'">Звіт по найму ↗</a>
-      </div>
-    </div>
-  </div>
+<div class="kevin-reveal-wrap" style="margin-bottom: 28px;">
+<div class="kevin-meta">
+<div class="kevin-meta-item">
+<div class="kevin-meta-label">ROLE</div>
+<div class="kevin-meta-value">Керівник маркетингу</div>
 </div>
-
-<!-- SLIDE 7: ДЕТАЛІ НАЙМІВ -->
-<div class="slide" data-index="6">
-  <div class="section-badge">Рекрутинг</div>
-  <div class="slide-title">Деталі <span>наймів</span></div>
-  <div class="card" style="height:calc(100% - 120px);overflow:hidden;padding:14px 16px;">
-    <table class="hire-table">
-      <thead>
-        <tr>
-          <th>Посада</th>
-          <th>ПІБ</th>
-          <th>Рекрутер</th>
-          <th>Адаптація</th>
-          <th>Перший день</th>
-          <th>Time to hire</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="cat"><td colspan="6">Квітень 2026</td></tr>
-        <tr class="data">
-          <td>Репетитор математики</td>
-          <td>Софія Лучицька</td>
-          <td>Катерина Акимова</td>
-          <td>04.04.2026</td>
-          <td>04.04.2026</td>
-          <td><span class="badge badge-fast">⚡ 5 днів</span></td>
-        </tr>
-        <tr class="data">
-          <td>Тім лідер відділу продукту</td>
-          <td>Поліна Левченко</td>
-          <td>Анастасія Кошова</td>
-          <td>14.04.2026</td>
-          <td>20.04.2026</td>
-          <td><span class="badge badge-ok">14 днів</span></td>
-        </tr>
-        <tr class="data">
-          <td>Сервіс менеджер</td>
-          <td>Ірина Бойкова</td>
-          <td>Катерина Акимова</td>
-          <td>29.04.2026</td>
-          <td>01.05.2026</td>
-          <td><span class="badge badge-slow">29 днів</span></td>
-        </tr>
-      </tbody>
-    </table>
-    <div style="margin-top:20px;padding:12px 14px;background:rgba(255,255,255,.03);border-radius:10px;display:flex;align-items:center;gap:16px;">
-      <span style="font-size:11px;color:rgba(255,255,255,.3);">Середнє TTH:</span>
-      <span style="font-size:14px;font-weight:700;color:#00d4b8;">16 днів</span>
-      <span style="font-size:11px;color:rgba(255,255,255,.3);">·</span>
-      <span style="font-size:11px;color:rgba(255,255,255,.3);">Всі пройшли навчання та працюють</span>
-      <span class="badge badge-ok" style="margin-left:auto;">✓ 3/3</span>
-    </div>
-  </div>
+<div class="kevin-meta-item">
+<div class="kevin-meta-label">PROGRAM</div>
+<div class="kevin-meta-value">Адаптація · 3–5 днів</div>
 </div>
-
-<!-- SLIDE 8: ПЛАН НА ТРАВЕНЬ -->
-<div class="slide" data-index="7">
-  <div class="section-badge">Рекрутинг</div>
-  <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:20px;">
-    <div class="slide-title" style="margin-bottom:0;">План на <span>травень</span></div>
-    <span style="font-size:16px;font-weight:700;color:rgba(255,255,255,.4);">6 позицій</span>
-  </div>
-  <div style="display:flex;gap:16px;height:calc(100% - 128px);">
-    <div class="card" style="flex:1;height:100%;overflow:hidden;">
-      <div class="plan-col-title" style="color:#FFD300;">Пріоритетні <span style="color:rgba(255,255,255,.3);font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;">(3 позиції · дедлайн 31.05)</span></div>
-      <ul class="plan-list">
-        <li>
-          <span class="bullet" style="background:#FFD300;"></span>
-          <div>PreSale <span class="note">дедлайн 31.05.2026</span></div>
-        </li>
-        <li>
-          <span class="bullet" style="background:#FFD300;"></span>
-          <div>Head of Marketing <span class="note">дедлайн 31.05.2026</span></div>
-        </li>
-        <li>
-          <span class="bullet" style="background:#FFD300;"></span>
-          <div>Технічний спеціаліст <span class="note">дедлайн 31.05.2026 · ⚠ потребує актуалізації</span></div>
-        </li>
-      </ul>
-    </div>
-    <div class="card" style="flex:1;height:100%;overflow:hidden;">
-      <div class="plan-col-title" style="color:rgba(255,255,255,.4);">Фонові <span style="color:rgba(255,255,255,.3);font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;">(3 позиції · резерв)</span></div>
-      <ul class="plan-list">
-        <li>
-          <span class="bullet" style="background:rgba(255,255,255,.3);"></span>
-          <div style="color:rgba(255,255,255,.6);">Персональний менеджер <span class="note">фоновий найм</span></div>
-        </li>
-        <li>
-          <span class="bullet" style="background:rgba(255,255,255,.3);"></span>
-          <div style="color:rgba(255,255,255,.6);">Діагност <span class="note">фоновий найм</span></div>
-        </li>
-        <li>
-          <span class="bullet" style="background:rgba(255,255,255,.3);"></span>
-          <div style="color:rgba(255,255,255,.6);">Менеджер на дзвінках <span class="note">фоновий найм</span></div>
-        </li>
-      </ul>
-      <div class="divider" style="margin-top:20px;"></div>
-      <div style="font-size:11px;color:rgba(255,255,255,.3);line-height:1.6;">Фонові позиції ведуться паралельно<br>для формування кадрового резерву</div>
-    </div>
-  </div>
-</div>
-
-<!-- SLIDE 9: КЛЮЧОВІ ПОКАЗНИКИ -->
-<div class="slide" data-index="8">
-  <div class="section-badge">Ключові показники</div>
-  <div class="slide-title">Метрики <span>квітня</span></div>
-  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;height:calc(100% - 160px);">
-    <a href="https://docs.google.com/spreadsheets/d/1w0knKepoi3HpLDe2YngWDMpdxtnZCM6KXNH7NhPjgTg/edit?gid=1124448866" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none;">
-      <div class="card card-yellow" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:pointer;transition:transform .2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,211,0,.6);">Completion rate</div>
-        <div style="font-size:58px;font-weight:900;line-height:1;color:#FFD300;">100%</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.4);">% проходження навчання</div>
-        <div style="font-size:10px;color:rgba(255,211,0,.5);">Деталі ↗</div>
-      </div>
-    </a>
-    <a href="https://docs.google.com/spreadsheets/d/1iQ8S-jSwZ-kHiH6thQ3CgWLCxFtwDoOJ6CRHq3v9i2w/edit?gid=1960507591" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none;">
-      <div class="card card-green" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:pointer;transition:transform .2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(80,200,120,.6);">Pass rate</div>
-        <div style="font-size:58px;font-weight:900;line-height:1;color:#50c878;">103%</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.4);">масові вакансії</div>
-        <div style="font-size:9px;color:rgba(80,200,120,.6);">перевиконання ↗</div>
-      </div>
-    </a>
-    <a href="https://docs.google.com/spreadsheets/d/1iQ8S-jSwZ-kHiH6thQ3CgWLCxFtwDoOJ6CRHq3v9i2w/edit?gid=1960507591" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none;">
-      <div class="card card-red" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:pointer;transition:transform .2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,100,100,.6);">Pass rate</div>
-        <div style="font-size:58px;font-weight:900;line-height:1;color:#ff8080;">0%</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.4);">бек-офіс вакансії</div>
-        <div style="font-size:10px;color:rgba(255,100,100,.5);">Деталі ↗</div>
-      </div>
-    </a>
-    <a href="https://docs.google.com/spreadsheets/d/1Vv-3l_pyOnk8gunbRGRcwsH93v88ZZL5geh7QQKzeVc/edit?gid=1994194321" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none;">
-      <div class="card" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:pointer;transition:transform .2s;border-color:rgba(255,255,255,.1);" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.3);">Оцінка ВП</div>
-        <div style="font-size:58px;font-weight:900;line-height:1;color:#fff;">99.1%</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.4);">проходження випробувального</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.25);">Деталі ↗</div>
-      </div>
-    </a>
-    <a href="https://360-qxe5.vercel.app/admin.html" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none;">
-      <div class="card card-teal" style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;cursor:pointer;transition:transform .2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(0,212,184,.6);">Avg 360°</div>
-        <div style="font-size:58px;font-weight:900;line-height:1;color:#00d4b8;">96%</div>
-        <div style="font-size:10px;color:rgba(255,255,255,.4);">середнє по блоках</div>
-        <div style="font-size:10px;color:rgba(0,212,184,.5);">Звіт ↗</div>
-      </div>
-    </a>
-  </div>
-  <div style="margin-top:14px;text-align:center;">
-    <a href="https://docs.google.com/spreadsheets/d/1w0knKepoi3HpLDe2YngWDMpdxtnZCM6KXNH7NhPjgTg/edit?gid=3021122" target="_blank" onclick="event.stopPropagation()" style="font-size:12px;color:rgba(255,255,255,.3);text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color .2s;" onmouseenter="this.style.color='#FFD300'" onmouseleave="this.style.color='rgba(255,255,255,.3)'">Переглянути всі ключові метрики ↗</a>
-  </div>
-</div>
-
-<!-- NAVIGATION -->
-<div class="dots" id="dots"></div>
-<div class="progress-bar" id="progressBar" style="width:11.11%;"></div>
-<div class="nav-arrows">
-  <div class="arrow-btn disabled" id="prevBtn">←</div>
-  <div class="arrow-btn" id="nextBtn">→</div>
-</div>
-<div class="slide-counter" id="slideCounter">1 / 9</div>
-
 </div>
 </div>
 
-<script>
-function checkPassword(){
-  const input=document.getElementById('passInput').value;
-  const ok=[72,114,107,69,118,105,110,52,56,55,54,56,54,52,42,106,106,103,104];
-  const valid=input.length===ok.length&&[...input].every((c,i)=>c.charCodeAt(0)===ok[i]);
-  if(valid){
-    document.getElementById('lockScreen').style.display='none';
-    document.getElementById('mainApp').style.display='flex';
-  } else {
-    const err=document.getElementById('passError');
-    err.textContent='Невірний пароль. Спробуйте ще раз.';
-    const inp=document.getElementById('passInput');
-    inp.style.borderColor='rgba(255,80,80,.6)';
-    inp.value='';
-    setTimeout(()=>{err.textContent='';inp.style.borderColor='rgba(255,255,255,.12)';},2500);
-  }
-}
-function togglePass(){
-  const inp=document.getElementById('passInput');
-  inp.type=inp.type==='password'?'text':'password';
-}
-(function(){
-  const TOTAL=9;
-  let current=0,busy=false;
-  const stage=document.getElementById('stage');
-  const slides=document.querySelectorAll('.slide');
-  const dotsEl=document.getElementById('dots');
-  const progressBar=document.getElementById('progressBar');
-  const prevBtn=document.getElementById('prevBtn');
-  const nextBtn=document.getElementById('nextBtn');
-  const counter=document.getElementById('slideCounter');
-  for(let i=0;i<TOTAL;i++){
-    const d=document.createElement('div');
-    d.className='dot'+(i===0?' active':'');
-    d.addEventListener('click',()=>goTo(i));
-    dotsEl.appendChild(d);
-  }
-  function updateUI(){
-    dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===current));
-    progressBar.style.width=((current+1)/TOTAL*100)+'%';
-    counter.textContent=(current+1)+' / '+TOTAL;
-    prevBtn.classList.toggle('disabled',current===0);
-    nextBtn.classList.toggle('disabled',current===TOTAL-1);
-  }
-  function goTo(n){
-    if(busy||n===current||n<0||n>=TOTAL)return;
-    busy=true;
-    slides[current].classList.remove('active');
-    slides[current].classList.add('out-left');
-    setTimeout(()=>slides[current].classList.remove('out-left'),380);
-    current=n;
-    slides[current].style.transform='translateX(70px)';
-    slides[current].style.opacity='0';
-    slides[current].classList.add('active');
-    slides[current].getBoundingClientRect();
-    slides[current].style.transform='';
-    slides[current].style.opacity='';
-    updateUI();
-    setTimeout(()=>{busy=false;},480);
-  }
-  prevBtn.addEventListener('click',()=>goTo(current-1));
-  nextBtn.addEventListener('click',()=>goTo(current+1));
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();goTo(current+1);}
-    if(e.key==='ArrowLeft'){e.preventDefault();goTo(current-1);}
-  });
-  let touchStartX=0;
-  stage.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
-  stage.addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].clientX-touchStartX;
-    if(Math.abs(dx)>50)dx<0?goTo(current+1):goTo(current-1);
-  },{passive:true});
-  function scaleStage(){
-    const scaleX=window.innerWidth/1280;
-    const scaleY=window.innerHeight/720;
-    stage.style.transform='scale('+Math.min(scaleX,scaleY)+')';
-  }
-  scaleStage();
-  window.addEventListener('resize',scaleStage);
-  updateUI();
-})();
-</script>
+<label for="kevin-toggle" class="kevin-btn">
+<span class="kevin-btn-dot"></span>
+<span>АКТИВУВАТИ</span>
+<span class="kevin-btn-arrow">›</span>
+</label>
+
+</div>
+
+<div class="kevin-footer">
+<span>ONBOARDING / 2026</span>
+<span class="kevin-rec">REC ● 00:01:27</span>
+</div>
+
+</div>
+
+<!-- ========== ШАР 2: ПРИВІТАЛЬНИЙ ОВЕРЛЕЙ ========== -->
+<div class="kevin-welcome">
+
+<div class="kevin-glow-teal"></div>
+
+<label for="kevin-toggle" class="kevin-back">← НАЗАД</label>
+
+<div class="kevin-welcome-inner">
+
+<div class="kevin-badge" style="margin-bottom: 24px; animation: none; opacity: 1;">
+<div class="kevin-badge-line"></div>
+<span class="kevin-badge-text">ДЕНЬ 02 · СТАРТ</span>
+</div>
+
+<h2 class="kevin-welcome-title">Привіт! Раді вітати тебе<br/>на другому <span class="kevin-accent">адаптаційному дні</span>!</h2>
+
+<div class="kevin-welcome-divider"></div>
+
+<p class="kevin-welcome-text">
+Хочемо зазначити, що адаптація розрахована на твоє <span class="kevin-highlight">повне включення</span> протягом дня.
+</p>
+
+<p class="kevin-welcome-text" style="margin-bottom: 28px;">
+Став чайник, готуй каву — і вперед! ☕
+</p>
+
+<div class="kevin-tip">
+<div class="kevin-tip-label">ПОРАДА</div>
+<p class="kevin-tip-text">Не забудь взяти нотатник, щоб записувати питання, які зможеш поставити керівнику на зустрічі.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
 </body>
 </html>
